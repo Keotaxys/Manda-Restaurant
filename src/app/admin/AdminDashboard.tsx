@@ -6,7 +6,12 @@ import { useRouter } from 'next/navigation'
 import { storage } from '@/lib/firebase'
 import { ref, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage'
 
-export function AdminDashboard({ info, galleryImages }: { info: any, galleryImages: any[] }) {
+export interface AdminDashboardProps {
+  info: any;
+  galleryImages: any[];
+}
+
+export function AdminDashboard({ info, galleryImages }: AdminDashboardProps) {
   const router = useRouter()
   const [isSaving, setIsSaving] = useState(false)
   const [message, setMessage] = useState('')

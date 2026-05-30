@@ -23,3 +23,4 @@ export default async function AdminPage() {
   
   return <AdminDashboard info={info} galleryImages={galleryImages} />
 }
+
