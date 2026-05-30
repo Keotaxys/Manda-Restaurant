@@ -1,6 +1,7 @@
 'use server'
 
-import { prisma } from '@/lib/prisma'
+import { db } from '@/lib/firebase'
+import { doc, getDoc, setDoc } from 'firebase/firestore'
 import bcrypt from 'bcryptjs'
 import { cookies } from 'next/headers'
 
@@ -8,17 +9,21 @@ export async function login(data: FormData) {
   const password = data.get('password') as string
   const username = data.get('username') as string
 
-  // Auto-create admin if none exists
-  const adminCount = await prisma.admin.count()
-  if (adminCount === 0) {
+  // Check admin
+  const adminDocRef = doc(db, 'config', 'admin')
+  const adminDoc = await getDoc(adminDocRef)
+
+  let adminData = adminDoc.data()
+  if (!adminDoc.exists()) {
+    // Auto-create admin if none exists
     const hash = await bcrypt.hash('admin123', 10)
-    await prisma.admin.create({ data: { username: 'admin', passwordHash: hash } })
+    adminData = { username: 'admin', passwordHash: hash }
+    await setDoc(adminDocRef, adminData)
   }
 
-  const admin = await prisma.admin.findUnique({ where: { username } })
-  if (!admin) return { error: 'Invalid credentials' }
+  if (adminData?.username !== username) return { error: 'Invalid credentials' }
 
-  const isValid = await bcrypt.compare(password, admin.passwordHash)
+  const isValid = await bcrypt.compare(password, adminData.passwordHash)
   if (!isValid) return { error: 'Invalid credentials' }
 
   const cookieStore = await cookies()
@@ -32,13 +37,11 @@ export async function logout() {
 }
 
 export async function getRestaurantInfo() {
-  return await prisma.restaurantInfo.findUnique({ where: { id: 1 } })
+  const infoDoc = await getDoc(doc(db, 'config', 'restaurantInfo'))
+  return infoDoc.exists() ? infoDoc.data() : null
 }
 
 export async function updateRestaurantInfo(data: any) {
-  await prisma.restaurantInfo.update({
-    where: { id: 1 },
-    data
-  })
+  await setDoc(doc(db, 'config', 'restaurantInfo'), data, { merge: true })
   return { success: true }
 }
