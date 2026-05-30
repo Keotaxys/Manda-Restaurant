@@ -18,33 +18,39 @@ export function LoginForm() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-surface-container">
-      <div className="bg-surface p-lg rounded-xl layer-shadow-1 w-full max-w-md border border-primary/10">
-        <h2 className="font-headline-md text-headline-md text-primary text-center mb-md">Admin Login</h2>
-        {error && <p className="text-error text-center mb-sm font-label-md">{error}</p>}
-        <form action={handleSubmit} className="flex flex-col gap-sm">
-          <div>
-            <label className="font-label-md text-label-md text-on-surface-variant block mb-xs">Username</label>
+    <div className="min-h-screen flex items-center justify-center bg-surface-container p-4">
+      <div 
+        className="bg-surface p-lg rounded-xl layer-shadow-1 border border-primary/10"
+        style={{ width: '100%', maxWidth: '400px', minWidth: '320px' }}
+      >
+        <h2 className="font-headline-md text-headline-md text-primary text-center" style={{ marginBottom: '24px' }}>Admin Login</h2>
+        {error && <p className="text-error text-center font-label-md" style={{ marginBottom: '16px' }}>{error}</p>}
+        <form action={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <label className="font-label-md text-label-md text-on-surface-variant block">Username</label>
             <input 
               name="username" 
               type="text" 
               required 
-              className="w-full border border-outline-variant rounded px-sm py-xs focus:outline-primary font-body-md"
+              className="border border-outline-variant rounded focus:outline-primary font-body-md"
+              style={{ width: '100%', padding: '10px 12px' }}
             />
           </div>
-          <div>
-            <label className="font-label-md text-label-md text-on-surface-variant block mb-xs">Password</label>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <label className="font-label-md text-label-md text-on-surface-variant block">Password</label>
             <input 
               name="password" 
               type="password" 
               required 
-              className="w-full border border-outline-variant rounded px-sm py-xs focus:outline-primary font-body-md"
+              className="border border-outline-variant rounded focus:outline-primary font-body-md"
+              style={{ width: '100%', padding: '10px 12px' }}
             />
-            <p className="text-caption text-on-surface-variant/70 mt-1">Default credentials: admin / admin123</p>
+            <p className="text-caption text-on-surface-variant" style={{ opacity: 0.7, marginTop: '4px' }}>Default credentials: admin / admin123</p>
           </div>
           <button 
             type="submit" 
-            className="w-full bg-primary text-on-primary font-label-md text-label-md py-sm rounded mt-sm hover:opacity-90 transition-opacity"
+            className="bg-primary text-on-primary font-label-md text-label-md rounded hover:opacity-90 transition-opacity"
+            style={{ width: '100%', padding: '12px', marginTop: '8px', cursor: 'pointer' }}
           >
             Log In
           </button>
