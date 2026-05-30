@@ -45,3 +45,15 @@ export async function updateRestaurantInfo(data: any) {
   await setDoc(doc(db, 'config', 'restaurantInfo'), data, { merge: true })
   return { success: true }
 }
+
+export async function addGalleryImage(data: { url: string, order: number }) {
+  const { collection, addDoc } = await import('firebase/firestore')
+  const docRef = await addDoc(collection(db, 'galleryImages'), data)
+  return { success: true, id: docRef.id }
+}
+
+export async function deleteGalleryImage(id: string) {
+  const { deleteDoc } = await import('firebase/firestore')
+  await deleteDoc(doc(db, 'galleryImages', id))
+  return { success: true }
+}
